@@ -2,6 +2,9 @@
 // https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file
 
 import { defineConfig } from '#q-app/wrappers'
+import dotenv from 'dotenv'
+
+dotenv.config()
 
 export default defineConfig((ctx) => {
   return {
@@ -62,6 +65,13 @@ export default defineConfig((ctx) => {
       // https://v2.quasar.dev/quasar-cli-webpack/handling-webpack
       // "chain" is a webpack-chain object https://github.com/sorrycc/webpack-chain
       // chainWebpack (/* chain, { isClient, isServer } */) {}
+      
+      env: {
+        VUE_APP_API_URL: ctx.dev
+          ? (process.env.VUE_APP_API_URL || 'http://localhost:3000')
+          : (process.env.VUE_APP_API_URL || 'http://localhost:3000'),
+        API_URL: process.env.API_URL || 'http://localhost:3000'
+      }
     },
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-webpack/quasar-config-file#devserver
